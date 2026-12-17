@@ -6,9 +6,9 @@ import PoppyKit
 
 // MARK: - configuracao (um lugar so)
 
-/// Regras do Face ID da v0.4. Tudo que o Gobby pode querer trocar fica aqui.
+/// Regras do Face ID da v0.4. Tudo que o dono do projeto pode querer trocar fica aqui.
 enum AuthConfig {
-    /// RESERVA DO FACE ID (decisao 6 do plano; padrao ate o Gobby decidir):
+    /// RESERVA DO FACE ID (decisao 6 do plano; padrao ate o dono do projeto decidir):
     /// `.deviceOwnerAuthentication` = Face ID e, se falhar (capacete, mascara), a SENHA do iPhone.
     /// Para exigir SO biometria, troque por `.deviceOwnerAuthenticationWithBiometrics`
     /// (sem biometria cadastrada, as ordens ficam bloqueadas com aviso).

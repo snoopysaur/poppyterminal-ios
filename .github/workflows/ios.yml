@@ -356,4 +356,4 @@ jobs:
           gh release create "$GITHUB_REF_NAME" "$IPA" $PRE \
             --repo "$GITHUB_REPOSITORY" \
             --title "$GITHUB_REF_NAME" \
-            --notes "IPA sem assinatura; assine (Signulous) antes de instalar."
+            --notes "IPA sem assinatura; assine com um servico de assinatura antes de instalar."

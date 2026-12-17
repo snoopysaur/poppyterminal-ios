@@ -98,7 +98,7 @@ struct EmptyStateView: View {
 }
 
 /// Botao de acao Guild: min. 44 pt, canto reto, moldura em camadas. `prominent` = ouro com bisel e texto
-/// escuro (9,2:1); `neutral` = fundo surface1 com borda bronze. Rotulo em letra de pixel (decisao do Gobby),
+/// escuro (9,2:1); `neutral` = fundo surface1 com borda bronze. Rotulo em letra de pixel (decisao de projeto),
 /// que volta para SF em tamanhos de acessibilidade e na paisagem compacta.
 struct PoppyActionStyle: ButtonStyle {
     enum Role { case prominent, neutral }
