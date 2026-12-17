@@ -2,7 +2,7 @@ import SwiftUI
 import UIKit
 
 /// Tipografia Guild. Pixelify Sans Bold (fonte de pixel, OFL; trocou a Silkscreen em 18/10/2026 porque N e M liam como H) so em titulo de tela, cabecalho de secao,
-/// rotulo de aba e rotulo de botao (decisao do Gobby). Comando, risco, aviso e texto longo ficam em
+/// rotulo de aba e rotulo de botao (decisao de projeto). Comando, risco, aviso e texto longo ficam em
 /// SF (corpo) ou JetBrains Mono (terminal/comando). Em tamanhos de acessibilidade (AX1 ou maior) e
 /// na paisagem compacta, a fonte de pixel cede lugar a SF.
 /// O texto vai em caixa normal no codigo: a Pixelify Sans tem caixa alta e baixa; o VoiceOver le como palavra.

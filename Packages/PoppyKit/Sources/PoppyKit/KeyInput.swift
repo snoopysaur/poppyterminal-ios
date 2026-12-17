@@ -88,6 +88,6 @@ public enum BarKey: String, CaseIterable, Sendable {
         }
     }
 
-    /// Lider padrao do tuios do Gobby: ctrl+\ (0x1C).
+    /// Lider padrao do tuios: ctrl+\ (0x1C).
     public static let defaultLeader: [UInt8] = [0x1C]
 }

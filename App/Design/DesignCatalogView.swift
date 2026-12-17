@@ -244,7 +244,7 @@ struct DesignCatalogView: View {
                 }
 
                 section("Comando (mono)") {
-                    Text("$ xcodebuild test\n~/Desktop/Teste/poppyterminal-ios")
+                    Text("$ xcodebuild test\n~/poppyterminal-ios")
                         .font(.custom(Theme.fontRegular, size: 14, relativeTo: .callout))
                         .foregroundStyle(Theme.Palette.text)
                         .padding(12)

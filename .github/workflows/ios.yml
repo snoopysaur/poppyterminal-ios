@@ -139,6 +139,8 @@ jobs:
     timeout-minutes: 110
     env:
       TUIOS_FORK_KEY: ${{ secrets.TUIOS_FORK_DEPLOY_KEY }}
+      # Endereco git do fork do TUIOS (variavel do repositorio, fora do codigo).
+      TUIOS_FORK_URL: ${{ vars.TUIOS_FORK_URL }}
     steps:
       - uses: actions/checkout@v4
 

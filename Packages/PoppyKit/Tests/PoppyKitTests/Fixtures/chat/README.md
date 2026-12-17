@@ -2,7 +2,7 @@
 
 Tudo aqui é **sintético**: texto, caminhos (`C:\Users\fulano\...`), ids e segredos foram inventados.
 O formato segue o **Claude Code 2.1.295**: a estrutura (chaves e tipos) foi conferida em transcripts reais, mas nenhum conteúdo foi copiado.
-Contrato: `notes/frentes/poppyterminal-ios-v030-contrato.md` (§3 a §5).
+Contrato: cada fixture em `esperado/` descreve a projeção que o leitor de transcript deve produzir (ver a seção "Como o teste usa" abaixo).
 
 São arquivos congelados da Onda 0. As frentes só leem. Mudança aqui é pedido à integração, e o par no app (`Packages/PoppyKit/Tests/PoppyKitTests/Fixtures/chat/`) muda junto.
 

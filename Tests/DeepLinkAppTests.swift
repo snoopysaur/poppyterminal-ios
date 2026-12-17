@@ -13,7 +13,7 @@ final class DeepLinkAppTests: XCTestCase {
 
     private func secretItem() -> InboxItem {
         InboxItem(id: "17", kind: "approval", session: "sessao-secreta", window: "janela-7", name: "agente-fulano",
-                  harness: "claude-code", summary: "Bash: rm -rf /home/gobby/segredo-token-123",
+                  harness: "claude-code", summary: "Bash: rm -rf /home/fulano/segredo-token-123",
                   options: ["once", "deny"], requestId: "req-abc")
     }
 
@@ -112,7 +112,7 @@ final class AlwaysBloqueadoNoAppTests: XCTestCase {
 
     func testSheetETerminalNaoApresentamComOAppTravado() {
         let item = InboxItem(id: "17", kind: "approval", session: "sessao-secreta", window: "janela-7", name: "agente-fulano",
-                             harness: "claude-code", summary: "Bash: rm -rf /home/gobby/segredo-token-123",
+                             harness: "claude-code", summary: "Bash: rm -rf /home/fulano/segredo-token-123",
                              options: ["once", "deny"], requestId: "req-abc")
         let route = TerminalRoute(session: "s", window: nil)
         XCTAssertNil(LockAware.value(item, locked: true))
