@@ -33,7 +33,7 @@ xcodebuild test -project PoppyTerminal.xcodeproj -scheme PoppyTerminal \
   -only-testing:PoppyTerminalTests
 ```
 
-O fluxo de CI em `.github/workflows/ios.yml` roda os mesmos passos e gera o IPA sem assinatura. Os testes de ponta a ponta (job `e2e`) sobem um servidor de terminal de verdade e precisam da variável `TUIOS_FORK_URL`, descrita em `scripts/e2e-server.sh`; sem ela, só os testes do pacote e do app rodam.
+O fluxo de CI em `.github/workflows/ios.yml` roda os mesmos passos e gera o IPA sem assinatura. Os testes de ponta a ponta (job `e2e`) sobem um servidor de terminal de verdade a partir de um repositório privado do mantenedor, então só rodam no repositório principal, quando a variável `TUIOS_FORK_URL` está definida (ver `scripts/e2e-server.sh`). Sem ela, o job é pulado com um aviso na página da execução, e só os testes do pacote e do app rodam. Quem contribui de fora não precisa nem consegue rodar esse job.
 
 ## Regras do projeto
 

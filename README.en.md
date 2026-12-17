@@ -22,7 +22,7 @@
 
 <p align="center">
   <!-- (TO DO) docs/img/tela-agentes.png: Agents tab with real requests, no names or addresses -->
-  <em>(TO DO) Screenshot of the Agents tab, with the list of requests waiting for an answer.</em>
+  <!-- (TO DO) caption: Agents tab, with the list of requests waiting for an answer. -->
 </p>
 
 ---
@@ -70,18 +70,18 @@ Older files remain on the Releases page, marked as pre-releases. Use the most re
 1. Open the app and fill in the connection screen (address, user, optional password).
 2. On the **Sessions** tab, pick a session and a window to open its terminal.
 3. On the **Agents** tab, tap a request to see its command and risk.
-4. To approve a request that carries risk, hold the button for about a second. Deny is always a single tap.
+4. To approve a request that carries risk, hold the button for 0.8 s. Deny is always a single tap.
 5. In **Settings** you can change the app icon and read the licenses.
 
-(TO DO) Screenshots for each step, with made-up data.
+<!-- (TO DO) screenshots for each step, with made-up data. -->
 
 ## Privacy and data
 
 - The app only talks to the server you configure. There is no telemetry, usage analytics or third-party service in the code.
 - Address, user name and password are stored in the iPhone Keychain.
-- Alerts are local notifications on the iPhone itself. The project has no push server.
+- Alerts are local notifications on the iPhone itself. The app does not use a push service.
 - Dictation uses the iOS speech recognition framework (Speech), in Brazilian Portuguese, on the device when iOS allows it. Audio handling is that of Apple's system.
-- Approving or sending commands asks for Face ID (or the iPhone passcode if Face ID fails).
+- Approving or answering a request, and sending a chat message to the agent, asks for Face ID (or the iPhone passcode if Face ID fails). Denying and typing in the terminal do not.
 
 ## FAQ
 
@@ -99,7 +99,7 @@ No. The app is not on the App Store or TestFlight. You install the IPA with your
 
 <details><summary><b>Approving does not work, the app is read-only.</b></summary>
 
-The server only accepts approvals from someone it recognizes by network identity. Without that, the app stays in read-only mode and shows a notice on screen.
+The server only accepts approvals from someone it recognizes by identity on the private network you use to reach it. Without that, the app stays in read-only mode and shows a notice on screen.
 </details>
 
 <details><summary><b>Does it work on iPad?</b></summary>
@@ -109,7 +109,7 @@ The project is built for iPhone. iPad is not a target in this version.
 
 <details><summary><b>Does it alert me with the screen locked?</b></summary>
 
-Alerts are local, with no push server. Do not rely on background alerts in this version.
+Alerts are local, with no push service. Do not rely on background alerts in this version.
 </details>
 
 ## Versions

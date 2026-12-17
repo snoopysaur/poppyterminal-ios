@@ -22,7 +22,7 @@
 
 <p align="center">
   <!-- (A FAZER) docs/img/tela-agentes.png: aba Agentes com pedidos reais, sem nomes nem endereços -->
-  <em>(A FAZER) Captura da aba Agentes, com a lista de pedidos que esperam resposta.</em>
+  <!-- (A FAZER) legenda: Aba Agentes, com a lista de pedidos que esperam resposta. -->
 </p>
 
 ---
@@ -44,7 +44,7 @@ Ele não é um cliente SSH genérico: foi feito para conversar com um servidor d
 |---|---|
 | Aparelho | iPhone com iOS 17 ou mais novo (iPad ainda não é um alvo) |
 | Servidor | Um servidor de terminal compatível rodando no seu computador, acessível por HTTPS a partir do iPhone (veja a nota abaixo) |
-| Conta Apple | Para instalar o IPA, um serviço de assinatura seu (veja Instalar) |
+| Assinatura | Para instalar o IPA, um serviço de assinatura seu (veja Instalar) |
 | Internet | Só para chegar ao seu servidor; o app não usa nenhum outro serviço |
 
 > [!IMPORTANT]
@@ -70,18 +70,18 @@ Os arquivos de versões antigas continuam na página de Releases, marcados como 
 1. Abra o app e preencha a tela de conexão (endereço, usuário e senha opcional).
 2. Na aba **Sessões**, escolha uma sessão e uma janela para abrir o terminal.
 3. Na aba **Agentes**, toque num pedido para ver o comando e o risco.
-4. Para aprovar um pedido com risco, segure o botão por cerca de um segundo. Negar é sempre um toque.
+4. Para aprovar um pedido com risco, segure o botão por 0,8 s. Negar é sempre um toque.
 5. Em **Ajustes**, você troca o ícone do app e vê as licenças.
 
-(A FAZER) Capturas de cada passo, com dados inventados.
+<!-- (A FAZER) capturas de cada passo, com dados inventados. -->
 
 ## Privacidade e dados
 
 - O app só fala com o servidor que você configura. Não há telemetria, análise de uso nem serviço de terceiros no código.
 - Endereço, usuário e senha ficam no Keychain do iPhone.
-- Os avisos são notificações locais do próprio iPhone. Não existe servidor de push do projeto.
+- Os avisos são notificações locais do próprio iPhone. O app não usa serviço de push.
 - O ditado usa o reconhecimento de fala do iOS (framework Speech), em português do Brasil, no aparelho quando o iOS permite. O tratamento do áudio é o do sistema da Apple.
-- Aprovar ou enviar ordens pede Face ID (ou a senha do iPhone, se o Face ID falhar).
+- Aprovar ou responder a um pedido, e enviar mensagem ao agente pelo chat, pede Face ID (ou a senha do iPhone, se o Face ID falhar). Negar e digitar no terminal não pedem.
 
 ## Dúvidas frequentes
 
@@ -99,7 +99,7 @@ Não. O app não está na App Store nem no TestFlight. A instalação é pelo IP
 
 <details><summary><b>Aprovar não funciona, o app só deixa ler.</b></summary>
 
-O servidor só aceita aprovações de quem ele reconhece pela identidade da rede. Sem isso, o app fica em modo de leitura e mostra um aviso na tela.
+O servidor só aceita aprovações de quem ele reconhece pela identidade na rede privada que você usa para chegar a ele. Sem isso, o app fica em modo de leitura e mostra um aviso na tela.
 </details>
 
 <details><summary><b>Funciona no iPad?</b></summary>
@@ -109,7 +109,7 @@ O projeto é feito para iPhone. O iPad não é um alvo desta versão.
 
 <details><summary><b>O app avisa com a tela bloqueada?</b></summary>
 
-Os avisos são locais, sem servidor de push. Não conte com aviso em segundo plano nesta versão.
+Os avisos são locais, sem serviço de push. Não conte com aviso em segundo plano nesta versão.
 </details>
 
 ## Versões

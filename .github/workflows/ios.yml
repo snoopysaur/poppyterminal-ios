@@ -133,8 +133,10 @@ jobs:
 
   # E2E: servidor REAL (daemon + tuios-web do fork em commit fixo) no runner, UITests no Simulator
   # contra ele, e as capturas de tela para a critica de design (A6).
+  # Sem a variavel de repositorio TUIOS_FORK_URL o job e pulado (ver job e2e-aviso).
   e2e:
     name: E2E (tuios-web real + Simulator)
+    if: ${{ vars.TUIOS_FORK_URL != '' }}
     runs-on: macos-26
     timeout-minutes: 110
     env:
@@ -336,9 +338,17 @@ jobs:
             /tmp/pe2e/logs
           if-no-files-found: warn
 
+  e2e-aviso:
+    name: Aviso (E2E pulado)
+    if: ${{ vars.TUIOS_FORK_URL == '' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - run: echo "::warning title=E2E pulado::Defina a variavel de repositorio TUIOS_FORK_URL (endereco git do fork do TUIOS) para rodar os testes de ponta a ponta."
+
   release:
     name: Release (tag v*)
-    if: startsWith(github.ref, 'refs/tags/v')
+    # e2e pulado (sem TUIOS_FORK_URL) nao bloqueia a release; para exigi-lo, aceite so 'success'.
+    if: ${{ !cancelled() && startsWith(github.ref, 'refs/tags/v') && needs.core.result == 'success' && needs.app.result == 'success' && (needs.e2e.result == 'success' || needs.e2e.result == 'skipped') }}
     needs: [core, app, e2e]
     runs-on: ubuntu-24.04
     permissions:
@@ -358,4 +368,4 @@ jobs:
           gh release create "$GITHUB_REF_NAME" "$IPA" $PRE \
             --repo "$GITHUB_REPOSITORY" \
             --title "$GITHUB_REF_NAME" \
-            --notes "IPA sem assinatura; assine (Signulous) antes de instalar."
+            --notes "IPA sem assinatura; assine com um servico de assinatura antes de instalar."
