@@ -33,7 +33,7 @@ xcodebuild test -project PoppyTerminal.xcodeproj -scheme PoppyTerminal \
   -only-testing:PoppyTerminalTests
 ```
 
-O fluxo de CI em `.github/workflows/ios.yml` roda os mesmos passos e gera o IPA sem assinatura. Os testes de ponta a ponta (job `e2e`) sobem um servidor de terminal de verdade a partir de um repositório privado do mantenedor, então só rodam no repositório principal, quando a variável `TUIOS_FORK_URL` está definida (ver `scripts/e2e-server.sh`). Sem ela, o job é pulado com um aviso na página da execução, e só os testes do pacote e do app rodam. Quem contribui de fora não precisa nem consegue rodar esse job.
+O fluxo de CI em `.github/workflows/ios.yml` roda os mesmos passos e gera o IPA sem assinatura. Os testes de ponta a ponta (job `e2e`) dependem de um repositório privado do mantenedor e de uma chave de leitura guardada como segredo do CI. Quem contribui de fora não roda esse job; os testes do pacote e do app bastam para validar uma mudança.
 
 ## Regras do projeto
 
@@ -47,9 +47,9 @@ O fluxo de CI em `.github/workflows/ios.yml` roda os mesmos passos e gera o IPA 
 
 ## Propor uma mudança
 
-1. Abra uma issue descrevendo o problema ou a ideia, antes de uma mudança grande.
+1. As issues estão abertas: para uma mudança grande, descreva o problema ou a ideia numa issue antes.
 2. Faça um fork, crie um ramo a partir de `main` e mantenha a mudança pequena e focada.
 3. Rode os testes acima e confirme que passam.
-4. Abra um pull request explicando o que mudou e por quê. Mudança visual deve vir com captura de tela.
+4. Abra um pull request explicando o que mudou e por quê. Mudança visual deve vir com captura de tela. Pull requests são bem-vindos, sem prazo de resposta.
 
 Ao contribuir, você concorda que o seu código fica sob a licença MIT do projeto.

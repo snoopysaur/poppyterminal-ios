@@ -20,11 +20,6 @@
   &nbsp;·&nbsp; <a href="#duvidas-frequentes">Dúvidas frequentes</a>
 </p>
 
-<p align="center">
-  <!-- (A FAZER) docs/img/tela-agentes.png: aba Agentes com pedidos reais, sem nomes nem endereços -->
-  <!-- (A FAZER) legenda: Aba Agentes, com a lista de pedidos que esperam resposta. -->
-</p>
-
 ---
 
 ## O que é
@@ -34,7 +29,7 @@ PoppyTerminal é um aplicativo de iPhone que serve de controle remoto para um se
 Ele não é um cliente SSH genérico: foi feito para conversar com um servidor de terminal que entende sessões, janelas e agentes.
 
 - **Sessões:** lista as sessões do servidor, com o estado de cada janela (precisa de você, trabalhando, terminou, erro, ocioso).
-- **Agentes:** caixa de entrada com aprovações, perguntas, erros e términos. Mostra o comando e o risco do pedido, e pede Face ID antes de aprovar.
+- **Agentes:** caixa de entrada com aprovações, perguntas, erros e términos. Mostra o comando e o risco do pedido, e pede Face ID ao aprovar ou responder.
 - **Terminal e conversa:** terminal completo (SwiftTerm) com barra de teclas, e uma visão de conversa de leitura mais fácil quando a janela roda um agente.
 - **Ditado:** botão de microfone que transforma a fala em texto. O texto fica na tela para você revisar e nunca é enviado sozinho.
 
@@ -58,7 +53,7 @@ Hoje a única forma de instalar é pelo IPA da página de Releases. Ele **não e
 
 1. Baixe o arquivo `PoppyTerminal-v0.5.0.ipa` na [página da versão 0.5.0](https://github.com/snoopysaur/poppyterminal-ios/releases/tag/v0.5.0).
 2. Assine e instale o IPA com um serviço de assinatura que você mesmo contrate, ou com uma ferramenta de assinatura própria. O repositório não indica nem recomenda um serviço específico.
-3. No iPhone, abra o app, informe o endereço HTTPS do seu servidor, o usuário e, se o servidor pedir, a senha. Esses dados ficam no Keychain do aparelho.
+3. No iPhone, abra o app, informe o endereço HTTPS do seu servidor, o usuário e, se o servidor pedir, a senha. A senha fica no Keychain do aparelho; o endereço e o usuário ficam nas preferências do app.
 
 > [!NOTE]
 > A assinatura é do serviço que você escolher, e a validade e os limites dela (prazo para reassinar, número de aparelhos) dependem dele, não do PoppyTerminal.
@@ -73,15 +68,13 @@ Os arquivos de versões antigas continuam na página de Releases, marcados como 
 4. Para aprovar um pedido com risco, segure o botão por 0,8 s. Negar é sempre um toque.
 5. Em **Ajustes**, você troca o ícone do app e vê as licenças.
 
-<!-- (A FAZER) capturas de cada passo, com dados inventados. -->
-
 ## Privacidade e dados
 
-- O app só fala com o servidor que você configura. Não há telemetria, análise de uso nem serviço de terceiros no código.
-- Endereço, usuário e senha ficam no Keychain do iPhone.
+- O app só fala com o servidor que você configura. O código do app não tem telemetria, análise de uso nem chamada a serviço de terceiros (a exceção é o ditado, abaixo).
+- A senha fica no Keychain do iPhone. O endereço e o usuário ficam nas preferências do app.
 - Os avisos são notificações locais do próprio iPhone. O app não usa serviço de push.
 - O ditado usa o reconhecimento de fala do iOS (framework Speech), em português do Brasil, no aparelho quando o iOS permite. O tratamento do áudio é o do sistema da Apple.
-- Aprovar ou responder a um pedido, e enviar mensagem ao agente pelo chat, pede Face ID (ou a senha do iPhone, se o Face ID falhar). Negar e digitar no terminal não pedem.
+- Aprovar ou responder a um pedido, e enviar mensagem ao agente pelo chat, pede Face ID (ou a senha do iPhone, se o Face ID falhar), com uma carência curta para pedidos sem risco. Negar e digitar no terminal não pedem.
 
 ## Dúvidas frequentes
 
@@ -114,7 +107,11 @@ Os avisos são locais, sem serviço de push. Não conte com aviso em segundo pla
 
 ## Versões
 
-Cada versão está na [página de Releases](https://github.com/snoopysaur/poppyterminal-ios/releases) com o que mudou. A versão atual é a 0.5.0, publicada como pré-lançamento.
+Cada versão está na [página de Releases](https://github.com/snoopysaur/poppyterminal-ios/releases) com o que mudou. A versão atual é a 0.5.0. É uma versão inicial e o IPA não é assinado.
+
+## Contribuir
+
+As issues estão abertas e pull requests são bem-vindos, sem prazo de resposta.
 
 ## Para quem mantém o projeto
 

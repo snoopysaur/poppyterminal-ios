@@ -8,9 +8,7 @@
 # O fork do TUIOS e clonado em commit FIXO (FORK_SHA, abaixo). Nada aqui toca a maquina de quem roda: tudo
 # vive em $E2E_DIR (padrao /tmp/pe2e, curto por causa do limite de caminho do socket unix).
 #
-# Variaveis: TUIOS_FORK_URL (OBRIGATORIA, a menos que TUIOS_FORK_SRC seja dada: endereco git do fork do
-# TUIOS que o servidor de teste usa; o fork e privado, por isso o endereco nao fica neste arquivo),
-# TUIOS_FORK_KEY_FILE (chave de deploy,
+# Variaveis: TUIOS_FORK_URL (padrao ssh do fork), TUIOS_FORK_KEY_FILE (chave de deploy,
 # somente leitura, vinda de secret do CI), TUIOS_FORK_SRC (usa um checkout pronto, sem clonar).
 #
 # Acoes de pessoa (aprovar/responder): o tuios-web so as aceita com login Tailscale vindo de
@@ -20,7 +18,7 @@ set -euo pipefail
 
 # Commit fixo do fork do TUIOS usado pelo servidor de teste.
 FORK_SHA="6637394e9dea12e581ac7619a472ff487be0aacd"
-FORK_URL="${TUIOS_FORK_URL:-}"
+FORK_URL="${TUIOS_FORK_URL:-git@github.com:snoopysaur/poppyterminal.git}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 W="${E2E_DIR:-/tmp/pe2e}"
 BIN="$W/bin"
@@ -59,7 +57,6 @@ build() {
   mkdir -p "$BIN"
   local src="${TUIOS_FORK_SRC:-$W/src}"
   if [ -z "${TUIOS_FORK_SRC:-}" ]; then
-    [ -n "$FORK_URL" ] || die "defina TUIOS_FORK_URL (endereco git do fork) ou TUIOS_FORK_SRC (checkout pronto)"
     rm -rf "$src"; mkdir -p "$src"
     export GIT_TERMINAL_PROMPT=0
     if [ -n "${TUIOS_FORK_KEY_FILE:-}" ]; then

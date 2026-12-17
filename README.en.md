@@ -20,11 +20,6 @@
   &nbsp;·&nbsp; <a href="#faq">FAQ</a>
 </p>
 
-<p align="center">
-  <!-- (TO DO) docs/img/tela-agentes.png: Agents tab with real requests, no names or addresses -->
-  <!-- (TO DO) caption: Agents tab, with the list of requests waiting for an answer. -->
-</p>
-
 ---
 
 ## What it is
@@ -34,7 +29,7 @@ PoppyTerminal is an iPhone app that works as a remote control for a terminal ser
 It is not a generic SSH client: it is built to talk to a terminal server that understands sessions, windows and agents.
 
 - **Sessions:** lists the server's sessions, with the state of each window (needs you, working, finished, error, idle).
-- **Agents:** an inbox of approvals, questions, errors and completions. It shows the command and the risk of each request, and asks for Face ID before approving.
+- **Agents:** an inbox of approvals, questions, errors and completions. It shows the command and the risk of each request, and asks for Face ID when you approve or answer.
 - **Terminal and chat:** a full terminal (SwiftTerm) with a key bar, plus an easier-to-read chat view when the window runs an agent.
 - **Dictation:** a microphone button that turns speech into text. The text stays on screen for you to review and is never sent on its own.
 
@@ -58,7 +53,7 @@ Today the only way to install is the IPA from the Releases page. It is **unsigne
 
 1. Download `PoppyTerminal-v0.5.0.ipa` from the [0.5.0 release page](https://github.com/snoopysaur/poppyterminal-ios/releases/tag/v0.5.0).
 2. Sign and install the IPA with a signing service you subscribe to yourself, or with your own signing tool. This repository does not endorse a specific service.
-3. On the iPhone, open the app and enter the HTTPS address of your server, the user name and, if the server asks for one, the password. These are stored in the device Keychain.
+3. On the iPhone, open the app and enter the HTTPS address of your server, the user name and, if the server asks for one, the password. The password is stored in the device Keychain; the address and user name are kept in the app preferences.
 
 > [!NOTE]
 > Signing is up to the service you choose. Its validity and limits (renewal period, number of devices) depend on that service, not on PoppyTerminal.
@@ -73,15 +68,13 @@ Older files remain on the Releases page, marked as pre-releases. Use the most re
 4. To approve a request that carries risk, hold the button for 0.8 s. Deny is always a single tap.
 5. In **Settings** you can change the app icon and read the licenses.
 
-<!-- (TO DO) screenshots for each step, with made-up data. -->
-
 ## Privacy and data
 
-- The app only talks to the server you configure. There is no telemetry, usage analytics or third-party service in the code.
-- Address, user name and password are stored in the iPhone Keychain.
+- The app only talks to the server you configure. The app code has no telemetry, usage analytics or calls to third-party services (the exception is dictation, below).
+- The password is stored in the iPhone Keychain. The address and user name are kept in the app preferences.
 - Alerts are local notifications on the iPhone itself. The app does not use a push service.
 - Dictation uses the iOS speech recognition framework (Speech), in Brazilian Portuguese, on the device when iOS allows it. Audio handling is that of Apple's system.
-- Approving or answering a request, and sending a chat message to the agent, asks for Face ID (or the iPhone passcode if Face ID fails). Denying and typing in the terminal do not.
+- Approving or answering a request, and sending a chat message to the agent, asks for Face ID (or the iPhone passcode if Face ID fails), with a short grace period for requests without risk. Denying and typing in the terminal do not.
 
 ## FAQ
 
@@ -114,7 +107,11 @@ Alerts are local, with no push service. Do not rely on background alerts in this
 
 ## Versions
 
-Each version is on the [Releases page](https://github.com/snoopysaur/poppyterminal-ios/releases) with what changed. The current version is 0.5.0, published as a pre-release.
+Each version is on the [Releases page](https://github.com/snoopysaur/poppyterminal-ios/releases) with what changed. The current version is 0.5.0. It is an early version and the IPA is unsigned.
+
+## Contributing
+
+Issues are open and pull requests are welcome, with no promised response time.
 
 ## For maintainers
 
