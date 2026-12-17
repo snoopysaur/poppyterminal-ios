@@ -43,7 +43,7 @@ Ele não é um cliente SSH genérico: foi feito para conversar com um servidor d
 | Internet | Só para chegar ao seu servidor; o app não usa nenhum outro serviço |
 
 > [!IMPORTANT]
-> O app não funciona sozinho: ele precisa do servidor do lado do computador, que fala o protocolo que o app espera. Esse servidor ainda não tem publicação própria nem guia de instalação. Se você quer testar o app hoje, abra uma issue e conte o seu caso.
+> O app não funciona sozinho: ele precisa do servidor do lado do computador, que fala o protocolo que o app espera. Esse servidor ainda não tem publicação própria nem guia de instalação. As issues estão abertas.
 
 ## Instalar
 

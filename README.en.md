@@ -43,7 +43,7 @@ It is not a generic SSH client: it is built to talk to a terminal server that un
 | Internet | Only to reach your own server; the app uses no other service |
 
 > [!IMPORTANT]
-> The app does not work on its own: it needs the server on the computer side, which speaks the protocol the app expects. That server does not have its own release or install guide yet. If you want to try the app today, open an issue and describe your case.
+> The app does not work on its own: it needs the server on the computer side, which speaks the protocol the app expects. That server does not have its own release or install guide yet. Issues are open.
 
 ## Install
 
